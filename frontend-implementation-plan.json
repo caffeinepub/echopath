@@ -1,0 +1,98 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix Motoko compilation errors, dependency issues, and TypeScript mismatches for successful deployment",
+  "requirements": [
+    {
+      "id": "REQ-11",
+      "summary": "Audit and fix frontend dependencies in package.json to ensure all required packages are present with compatible versions and no peer dependency conflicts",
+      "acceptanceCriteria": [
+        "All packages used in frontend source files are declared in package.json",
+        "No peer dependency conflicts or version mismatches exist",
+        "Tesseract.js, @dfinity/agent, @dfinity/auth-client, @dfinity/candid, and @dfinity/principal are present with compatible versions",
+        "npm install (or equivalent) completes without errors"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/package.json",
+          "operation": "modify",
+          "description": "Audit all imports across frontend source files and ensure package.json includes all required dependencies (Tesseract.js, @dfinity/agent, @dfinity/auth-client, @dfinity/candid, @dfinity/principal, React Query if used) with compatible versions. Resolve any peer dependency conflicts or version mismatches. Verify that all packages used in the codebase are declared."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Verify and fix canister ID references and declaration imports in the frontend to ensure correct consumption of environment variables and generated Motoko declarations",
+      "acceptanceCriteria": [
+        "Frontend correctly imports and uses the generated canister declarations",
+        "All CANISTER_ID environment variables are referenced consistently",
+        "No runtime errors caused by undefined canister IDs",
+        "dfx.json canister definitions match what the frontend expects"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/declarations/backend/index.js",
+          "operation": "modify",
+          "description": "Review and fix the generated canister declaration file to ensure it correctly exports the backend actor interface and canister ID. Verify that the CANISTER_ID_BACKEND environment variable is properly consumed and that the actor initialization uses the correct canister ID."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Audit all imports of the backend canister declarations (from src/declarations/backend) and ensure they are correctly referenced. Fix any broken imports or missing declaration files. Verify that the canister ID is correctly passed to the actor when making calls."
+        },
+        {
+          "path": "frontend/src/components/ScanHistory.tsx",
+          "operation": "modify",
+          "description": "Review imports of backend declarations and canister ID references. Ensure that any calls to the backend actor use the correct generated types and canister ID from the declarations. Fix any broken imports."
+        },
+        {
+          "path": "frontend/src/components/OCRScanner.tsx",
+          "operation": "modify",
+          "description": "Review imports of backend declarations and canister ID references. Ensure that any calls to the backend actor use the correct generated types and canister ID from the declarations. Fix any broken imports."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Audit and fix all frontend TypeScript type mismatches including return types from canister calls, Candid-generated types, optional value handling, and implicit 'any' types",
+      "acceptanceCriteria": [
+        "TypeScript compiler reports zero type errors across all frontend source files",
+        "All Candid optional types are correctly handled as tuples ([] | [T])",
+        "All canister call return types match the corresponding generated declaration types",
+        "No implicit 'any' types that would cause a strict TypeScript build to fail"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Audit all TypeScript types in App.tsx for mismatches with canister call return types. Ensure all Candid optional types (mapped as [] | [T]) are correctly handled with type guards or assertions. Fix any implicit 'any' types. Verify that all backend actor calls match the generated declaration types from frontend/src/declarations/backend."
+        },
+        {
+          "path": "frontend/src/components/ScanHistory.tsx",
+          "operation": "modify",
+          "description": "Audit all TypeScript types in ScanHistory.tsx for mismatches with canister call return types. Ensure all Candid optional types (mapped as [] | [T]) are correctly handled with type guards or assertions. Fix any implicit 'any' types. Verify that all backend actor calls match the generated declaration types."
+        },
+        {
+          "path": "frontend/src/components/OCRScanner.tsx",
+          "operation": "modify",
+          "description": "Audit all TypeScript types in OCRScanner.tsx for mismatches with canister call return types and Tesseract.js API types. Ensure all Candid optional types (mapped as [] | [T]) are correctly handled with type guards or assertions. Fix any implicit 'any' types. Verify that all backend actor calls match the generated declaration types."
+        },
+        {
+          "path": "frontend/src/hooks/useAuth.ts",
+          "operation": "modify",
+          "description": "Audit all TypeScript types in useAuth.ts for mismatches with @dfinity/auth-client and @dfinity/agent types. Fix any implicit 'any' types. Ensure all return types and state types are explicitly typed and match the expected interfaces."
+        },
+        {
+          "path": "frontend/src/hooks/useBackend.ts",
+          "operation": "modify",
+          "description": "Audit all TypeScript types in useBackend.ts for mismatches with canister actor types and @dfinity/agent types. Ensure the hook correctly types the backend actor and any return values. Fix any implicit 'any' types. Verify that the actor type matches the generated declaration interface."
+        },
+        {
+          "path": "frontend/src/types/index.ts",
+          "operation": "modify",
+          "description": "Review all custom type definitions and ensure they align with the Candid-generated types from the backend declarations. Fix any type mismatches between frontend domain types and backend interface types. Ensure optional types are correctly represented as tuples ([] | [T])."
+        }
+      ]
+    }
+  ]
+}

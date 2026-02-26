@@ -1,0 +1,13 @@
+{
+  "backend/main.mo": "Complete Motoko actor implementing the EchoPath Vault canister with per-user financial state (spending balance, savings, vault locks, willpower score, major goal), exposing query/update functions for onboarding, locking funds, releasing locks, saving instead, and adding demo funds.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations (getMyProfile, completeOnboarding, updateSettings, lockFunds, releaseLock, saveInstead, addFunds) with type normalization helpers for Candid return values.",
+  "frontend/src/App.tsx": "Root application component handling auth state, onboarding gate, and client-side page routing between Dashboard, Scanner, WorthIt, and Settings pages.",
+  "frontend/src/pages/LandingPage.tsx": "Branded landing/login page with Internet Identity sign-in, feature highlights, Financial Bodyguard avatar, and footer attribution.",
+  "frontend/src/pages/OnboardingPage.tsx": "Two-step onboarding flow collecting monthly income and major goal, persisted to the backend canister on completion.",
+  "frontend/src/pages/DashboardPage.tsx": "Main dashboard showing Willpower Score, balances, goal progress, active vault locks with countdown timers, and Scan Now CTA. Replaced deprecated `flex-shrink-0` with `shrink-0` on the bodyguard avatar container.",
+  "frontend/src/pages/ScannerPage.tsx": "Price scanner page with camera capture and manual entry modes. Removed the unavailable `tesseract.js` OCR dependency; replaced with a capture-then-confirm flow where the user captures a still frame from the camera and manually enters the price they see on the tag.",
+  "frontend/src/pages/WorthItPage.tsx": "Worth It analysis screen with days-of-work cost, goal impact visualization, and Save Instead / Buy It action buttons. Replaced deprecated `flex-shrink-0` with `shrink-0` on the bodyguard shield icon.",
+  "frontend/src/pages/SettingsPage.tsx": "Settings page for editing monthly income and major goal, displaying principal ID, and signing out. Fixed conflicting `text-foreground`/`text-muted-foreground` classnames on all three section `<h2>` headings by removing `text-foreground`.",
+  "frontend/src/index.css": "Global styles with Mindful Minimalism OKLCH color system (deep forest green primary, soft cream background), Inter font, and success color utilities.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with Inter/DM Serif Display fonts, success color token, custom shadows, and fade-in/pulse-scale animations."
+}

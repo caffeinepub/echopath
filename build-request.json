@@ -1,0 +1,98 @@
+{
+  "kind": "build_request",
+  "title": "Fix Motoko compilation errors, dependency issues, and TypeScript mismatches for successful deployment",
+  "projectName": "EchoPath",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-10",
+      "text": "Audit backend/main.mo for Motoko compilation errors: check for syntax errors, missing imports, incorrect type annotations, undefined variables, and any incompatible use of async/await or actor patterns. Fix all identified issues so the canister compiles cleanly.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "look for common Motoko compilation errors"
+        ]
+      },
+      "acceptanceCriteria": [
+        "backend/main.mo has no Motoko compilation errors",
+        "All types used in the actor are properly defined or imported",
+        "All async calls and update/query functions are correctly annotated",
+        "The canister builds successfully without warnings that block compilation"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Audit package.json for missing or incompatible frontend dependencies (e.g., Tesseract.js, React Query, any ICP agent libraries). Ensure all required packages are listed with compatible versions and that no peer dependency conflicts exist.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "missing dependencies in the package.json"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All packages used in frontend source files are declared in package.json",
+        "No peer dependency conflicts or version mismatches exist",
+        "Tesseract.js, @dfinity/agent, @dfinity/auth-client, @dfinity/candid, and @dfinity/principal are present with compatible versions",
+        "npm install (or equivalent) completes without errors"
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Verify that canister IDs are correctly referenced in the frontend. Ensure the generated declarations from the Motoko backend (e.g., src/declarations) are properly imported and that canister environment variables (CANISTER_ID_*) are correctly consumed. Fix any broken imports or missing declaration files.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "check if the canister IDs are correctly linked"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Frontend correctly imports and uses the generated canister declarations",
+        "All CANISTER_ID environment variables are referenced consistently",
+        "No runtime errors caused by undefined canister IDs",
+        "dfx.json canister definitions match what the frontend expects"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Audit all frontend TypeScript files for type mismatches, including: return types from canister calls not matching expected interfaces, incorrect use of Candid-generated types, missing type assertions for optional values (?T in Motoko mapped to [] | [T] in TypeScript), and any implicit 'any' types that cause build failures. Fix all identified type errors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-3"
+        ],
+        "quotes": [
+          "any TypeScript type mismatches in the frontend"
+        ]
+      },
+      "acceptanceCriteria": [
+        "TypeScript compiler reports zero type errors across all frontend source files",
+        "All Candid optional types are correctly handled as tuples ([] | [T])",
+        "All canister call return types match the corresponding generated declaration types",
+        "No implicit 'any' types that would cause a strict TypeScript build to fail"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not alter files listed under frontend.immutablePaths",
+    "All Motoko logic must remain in a single actor in backend/main.mo",
+    "Do not change existing feature behaviour — only fix compilation and type errors"
+  ],
+  "nonGoals": [
+    "Adding new features or screens",
+    "Changing the visual theme or UI layout",
+    "Modifying business logic beyond what is necessary to fix build errors"
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

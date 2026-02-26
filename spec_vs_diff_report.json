@@ -1,0 +1,78 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T16:21:02.764Z",
+  "summary": "The diff adds 19 new files covering frontend pages, hooks, styles, and a backend stub. However, the backend/main.mo is an empty actor (actor {}), which means no Motoko logic is present and REQ-10 is not satisfied. REQ-11 (package.json audit) has no package.json file in the diff at all. REQ-12 (canister declarations and CANISTER_ID env vars) shows no generated declarations directory, no config.ts/canister env setup, and no dfx.json. REQ-13 has partial implementation via type normalization helpers and cast patterns, but the actor calls use unknown casts rather than properly typed Candid-generated declarations.",
+  "missing_requirements": [
+    {
+      "id": "REQ-10",
+      "requirement": "Audit backend/main.mo for Motoko compilation errors and fix all issues so the canister compiles cleanly with all types defined, async/query/update correctly annotated.",
+      "reason": "backend/main.mo contains only 'actor {}' — an empty actor with no logic, no types, no query/update functions. The file-summaries.txt describes a complete actor with per-user financial state and multiple functions, but the actual file added is empty. No Motoko logic exists to compile or verify.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "Audit package.json for missing or incompatible frontend dependencies including Tesseract.js, React Query, ICP agent libraries; ensure all packages present with compatible versions and no peer conflicts.",
+      "reason": "No package.json file appears anywhere in the diff. The requirement to audit and fix package.json dependencies is entirely unaddressed.",
+      "evidence": []
+    },
+    {
+      "id": "REQ-12",
+      "requirement": "Verify canister IDs are correctly referenced in the frontend; ensure generated declarations (src/declarations) are properly imported; CANISTER_ID_* env vars correctly consumed; dfx.json matches frontend expectations.",
+      "reason": "No src/declarations directory or generated declaration files appear in the diff. No dfx.json is present. The frontend references '../backend' and '../config' in useActor.ts but neither file appears in the diff. The canister environment variable wiring is absent.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Fix all TypeScript type mismatches: return types from canister calls matching interfaces, correct Candid optional type handling ([] | [T]), no implicit any types causing build failures.",
+      "reason": "Actor calls in useQueries.ts use 'unknown' casts (actor as unknown as {...}) rather than properly typed Candid-generated declaration types. Candid optional types ([] | [T]) are not handled — normalizeProfile casts raw to Record<string, unknown> bypassing type safety. Without the generated declarations missing per REQ-12, the TypeScript compiler cannot verify return types match canister signatures.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "ScannerPage removes Tesseract.js OCR and replaces it with a capture-then-manual-entry flow where the user types the price they see on the tag",
+      "reason": "The build request explicitly states 'Do not change existing feature behaviour — only fix compilation and type errors'. Removing OCR functionality and replacing it with manual price entry changes feature behaviour beyond what was requested for compilation fixes.",
+      "evidence": [
+        "frontend/src/pages/ScannerPage.tsx",
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "description": "InternetIdentityProvider imports Identity types from '@icp-sdk/core/agent' and '@icp-sdk/core/identity' rather than standard @dfinity packages",
+      "reason": "REQ-11 specifies @dfinity/agent and @dfinity/auth-client should be present with compatible versions. The hook uses non-standard @icp-sdk package paths not mentioned in the build request, and no package.json is provided to verify these are available or compatible.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    }
+  ],
+  "confidence": 0.82,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/DashboardPage.tsx",
+    "frontend/src/pages/LandingPage.tsx",
+    "frontend/src/pages/OnboardingPage.tsx",
+    "frontend/src/pages/ScannerPage.tsx",
+    "frontend/src/pages/SettingsPage.tsx",
+    "frontend/src/pages/WorthItPage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

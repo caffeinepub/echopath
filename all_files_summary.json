@@ -1,0 +1,21 @@
+{
+  "backend/main.mo": "Empty Motoko actor serving as the backend canister entry point with no implemented functions.",
+  "feature_evidence.json": "Feature evidence report mapping two frontend TypeScript/canister-integration features (canister ID references and type mismatch fixes) to their relevant files, components, and test IDs.",
+  "frontend-file-summaries.txt": "JSON document containing one-sentence summaries of each frontend and backend source file describing their purpose and notable implementation details.",
+  "frontend/index.css": "Base Tailwind CSS file defining OKLCH CSS custom properties for light and dark themes including colors for background, primary, destructive, sidebar, and chart tokens.",
+  "frontend/index.html": "Minimal HTML shell for the EchoPath React app, mounting the root div and loading the main TypeScript entry point as an ES module.",
+  "frontend/src/App.tsx": "Root React component that gates rendering on authentication and onboarding state, then routes between Dashboard, Scanner, WorthIt, and Settings pages using local state.",
+  "frontend/src/hooks/useActor.ts": "React Query hook that creates and caches an authenticated or anonymous ICP actor, invalidating dependent queries whenever the identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Internet Identity auth hook and provider that manages AuthClient lifecycle, login/logout flows, and exposes identity state via React context.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks wrapping all backend canister calls (profile fetch, onboarding, settings, lock/release/save funds) with Candid-to-TypeScript type normalization helpers.",
+  "frontend/src/index.css": "Global stylesheet importing Inter and DM Serif Display fonts, defining the Mindful Minimalism OKLCH color system for light/dark themes, and adding success color utility classes.",
+  "frontend/src/main.tsx": "React app entry point that wraps the App component with QueryClientProvider and InternetIdentityProvider before mounting to the DOM.",
+  "frontend/src/pages/DashboardPage.tsx": "Main dashboard page showing user profile, vault locks with countdown timers, spending stats, and navigation. Includes VaultLockCard and CountdownTimer sub-components for managing time-locked funds.",
+  "frontend/src/pages/LandingPage.tsx": "Marketing landing page for EchoPath with hero section, feature highlights, and Internet Identity login button for unauthenticated users.",
+  "frontend/src/pages/OnboardingPage.tsx": "Two-step onboarding flow that collects monthly income and savings goal information, then calls the completeOnboarding mutation to set up a new user profile.",
+  "frontend/src/pages/ScannerPage.tsx": "Price scanning page supporting both camera capture and manual entry modes, allowing users to capture an item's price tag and confirm the price before proceeding.",
+  "frontend/src/pages/SettingsPage.tsx": "Settings page where users can view their Principal ID and update their financial profile (monthly income and savings goal) via the updateSettings mutation.",
+  "frontend/src/pages/WorthItPage.tsx": "React page that displays a 'Worth It' purchase analysis for a scanned item, showing goal impact metrics and offering the user options to lock funds for 24 hours, save instead, or go back. Handles three flow states: analysis, locked, and saved, with corresponding UI and API mutations.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration that sets up dark mode, custom fonts (Inter, DM Serif Display), OKLCH-based design tokens for colors, border radii, box shadows, and keyframe animations, along with typography, container-queries, and animate plugins.",
+  "project_state.json": "Project state document describing EchoPath, an ICP-based impulse-spending intervention app, including its architecture, existing features, known deployment issues, and versioned feature list covering authentication, onboarding, OCR scanning, and vault locking flows."
+}

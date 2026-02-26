@@ -1,0 +1,41 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-verify-that-canister-ids-are-correctly-referenced-in-the-frontend-ensure-the-generated-declarations-from-the-motoko-backend-e-g-src-declarations-are-properly-imported-and-that-canister-environment-variables-canister-id-are-correctly-consumed-fix-any-broken-imports-or-missing-declaration-files",
+      "featureTitle": "Verify that canister IDs are correctly referenced in the frontend. Ensure the generated declarations from the Motoko backend (e.g., src/declarations) are properly imported and that canister environment variables (CANISTER_ID_*) are correctly consumed. Fix any broken imports or missing declaration files.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-12"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-audit-all-frontend-typescript-files-for-type-mismatches-including-return-types-from-canister-calls-not-matching-expected-interfaces-incorrect-use-of-candid-generated-types-missing-type-assertions-for-optional-values-t-in-motoko-mapped-to-t-in-typescript-and-any-implicit-any-types-that-cause-build-failures-fix-all-identified-type-errors",
+      "featureTitle": "Audit all frontend TypeScript files for type mismatches, including: return types from canister calls not matching expected interfaces, incorrect use of Candid-generated types, missing type assertions for optional values (?T in Motoko mapped to [] | [T] in TypeScript), and any implicit 'any' types that cause build failures. Fix all identified type errors.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

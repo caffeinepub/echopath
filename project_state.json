@@ -1,0 +1,168 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "EchoPath is a decentralized financial intervention app built on ICP (Internet Computer Protocol) that prevents impulse spending through 'Intentional Friction.' It uses Internet Identity for passwordless login, a Motoko-based Vault canister to lock funds for 24 hours during cooling-off periods, OCR scanning for price tags, a 'Worth It' calculator tied to user goals, and a Dopamine Redirect feature to encourage saving over spending. The UI uses a 'Mindful Minimalism' theme with deep forest greens and soft creams, featuring a Willpower Score dashboard and a witty AI Financial Bodyguard persona.",
+  "architectural_notes": [
+    "Built on ICP (Internet Computer Protocol) using Motoko smart contracts",
+    "UI theme: Mindful Minimalism — deep forest green (#1B4332) and soft creams",
+    "Vault canister handles fund locking logic on-chain with 24-hour time locks"
+  ],
+  "known_issues": [
+    "Deployment failure encountered; investigating Motoko compilation errors, missing dependencies, canister ID linking, and TypeScript type mismatches"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-authentication-so-users-can-log-in-and-log-out-securely-without-a-password-gate-all-app-features-behind-authentication-unauthenticated-users-see-only-a-branded-landing-login-screen",
+      "title": "Implement Internet Identity authentication so users can log in and log out securely without a password. Gate all app features behind authentication; unauthenticated users see only a branded landing/login screen.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-an-onboarding-flow-shown-once-after-first-login-where-the-user-inputs-their-monthly-income-and-a-major-goal-goal-name-target-dollar-amount-store-these-values-in-the-vault-canister-allow-editing-these-values-later-from-a-settings-screen",
+      "title": "Build an onboarding flow (shown once after first login) where the user inputs their monthly income and a Major Goal (goal name + target dollar amount). Store these values in the Vault canister. Allow editing these values later from a settings screen.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-scanner-screen-that-activates-the-device-camera-and-uses-tesseract-js-client-side-ocr-to-detect-a-price-value-from-the-camera-feed-or-a-captured-image-display-the-detected-price-for-user-confirmation-before-proceeding",
+      "title": "Implement a Scanner screen that activates the device camera and uses Tesseract.js (client-side OCR) to detect a price value from the camera feed or a captured image. Display the detected price for user confirmation before proceeding.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-after-a-price-is-confirmed-from-scanning-display-the-worth-it-analysis-calculate-item-price-daily-income-to-show-how-many-days-this-purchase-delays-the-user-s-major-goal-present-this-as-a-prominent-visual-for-example-a-progress-bar-or-timeline-graphic-alongside-the-item-cost-and-goal-delay-in-plain-language",
+      "title": "After a price is confirmed from scanning, display the 'Worth It' analysis: calculate (Item Price ÷ Daily Income) to show how many days this purchase delays the user's Major Goal. Present this as a prominent visual — for example a progress bar or timeline graphic — alongside the item cost and goal delay in plain language.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-buy-it-intervention-flow-when-the-user-taps-buy-it-deduct-the-item-amount-from-their-spending-balance-create-a-24-hour-vault-lock-in-the-backend-and-display-a-countdown-timer-showing-hours-minutes-seconds-remaining-the-release-funds-button-must-be-disabled-and-visually-locked-until-the-countdown-reaches-zero-after-which-it-becomes-active-and-releases-the-locked-amount-back-to-the-spending-balance",
+      "title": "Implement the 'Buy It' intervention flow: when the user taps 'Buy It', deduct the item amount from their spending balance, create a 24-hour vault lock in the backend, and display a countdown timer showing hours:minutes:seconds remaining. The 'Release Funds' button must be disabled and visually locked until the countdown reaches zero, after which it becomes active and releases the locked amount back to the spending balance.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-save-instead-dopamine-redirect-flow-when-the-user-taps-save-instead-on-the-worth-it-screen-move-the-item-amount-permanently-from-spending-balance-to-the-savings-sub-account-in-the-backend-increment-the-willpower-score-by-one-and-display-an-animated-goal-progress-celebration-e-g-a-progress-bar-filling-toward-the-major-goal-target",
+      "title": "Implement the 'Save Instead' Dopamine Redirect flow: when the user taps 'Save Instead' on the Worth It screen, move the item amount permanently from spending balance to the savings sub-account in the backend, increment the Willpower Score by one, and display an animated Goal Progress celebration (e.g., a progress bar filling toward the Major Goal target).",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-main-dashboard-screen-showing-the-user-s-willpower-score-with-a-trophy-or-shield-icon-total-money-saved-sum-of-savings-sub-account-current-spending-balance-active-vault-locks-with-individual-countdown-timers-and-progress-toward-the-major-goal-as-a-percentage-bar-include-a-prominent-scan-now-call-to-action-button",
+      "title": "Build the main Dashboard screen showing: the user's Willpower Score (with a trophy or shield icon), total Money Saved (sum of savings sub-account), current spending balance, active vault locks with individual countdown timers, and progress toward the Major Goal as a percentage bar. Include a prominent 'Scan Now' call-to-action button.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-the-mindful-minimalism-visual-theme-consistently-across-the-entire-app-primary-color-deep-forest-green-1b4332-background-and-card-surfaces-in-soft-cream-f5f0e8-or-similar-clean-sans-serif-typography-generous-whitespace-and-subtle-micro-animations-on-interactions-button-presses-score-increments-progress-fills-the-financial-bodyguard-persona-should-appear-as-a-small-avatar-or-icon-with-supportive-slightly-witty-copy-throughout-the-app",
+      "title": "Apply the 'Mindful Minimalism' visual theme consistently across the entire app: primary color deep forest green (#1B4332), background and card surfaces in soft cream (#F5F0E8 or similar), clean sans-serif typography, generous whitespace, and subtle micro-animations on interactions (button presses, score increments, progress fills). The Financial Bodyguard persona should appear as a small avatar or icon with supportive, slightly witty copy throughout the app.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-verify-that-canister-ids-are-correctly-referenced-in-the-frontend-ensure-the-generated-declarations-from-the-motoko-backend-e-g-src-declarations-are-properly-imported-and-that-canister-environment-variables-canister-id-are-correctly-consumed-fix-any-broken-imports-or-missing-declaration-files",
+      "title": "Verify that canister IDs are correctly referenced in the frontend. Ensure the generated declarations from the Motoko backend (e.g., src/declarations) are properly imported and that canister environment variables (CANISTER_ID_*) are correctly consumed. Fix any broken imports or missing declaration files.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-audit-all-frontend-typescript-files-for-type-mismatches-including-return-types-from-canister-calls-not-matching-expected-interfaces-incorrect-use-of-candid-generated-types-missing-type-assertions-for-optional-values-t-in-motoko-mapped-to-t-in-typescript-and-any-implicit-any-types-that-cause-build-failures-fix-all-identified-type-errors",
+      "title": "Audit all frontend TypeScript files for type mismatches, including: return types from canister calls not matching expected interfaces, incorrect use of Candid-generated types, missing type assertions for optional values (?T in Motoko mapped to [] | [T] in TypeScript), and any implicit 'any' types that cause build failures. Fix all identified type errors.",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Internet Identity integration for secure passwordless login",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Motoko-based Vault canister that locks scanned item funds for 24 hours with countdown timer and disabled release button",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "OCR camera module to scan price tags",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "'Worth It' calculator: (Item Price / Daily Income) = Days delayed from Goal, displayed visually",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Dopamine Redirect: 'Save Instead' button moves funds to savings sub-account with Goal Progress animation",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Dashboard with Willpower Score (increases per denied impulse) and Money Saved counter",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Supportive, witty AI Financial Bodyguard assistant persona",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Create a Motoko backend actor (Vault) that stores per-user financial state: a spendable balance, a locked vault balance, a savings sub-account balance, a list of active vault locks (each containing the locked amount, unlock timestamp, and status), a Willpower Score, and a Major Goal (goal name and target amount). Expose query and update functions to read and mutate this state.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Audit backend/main.mo for Motoko compilation errors: check for syntax errors, missing imports, incorrect type annotations, undefined variables, and any incompatible use of async/await or actor patterns. Fix all identified issues so the canister compiles cleanly.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Audit package.json for missing or incompatible frontend dependencies (e.g., Tesseract.js, React Query, any ICP agent libraries). Ensure all required packages are listed with compatible versions and that no peer dependency conflicts exist.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "EchoPath",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
